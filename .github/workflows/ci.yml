@@ -34,9 +34,9 @@ jobs:
         env:
           TEST_DATABASE_URL: postgresql+psycopg://shortener:shortener@localhost:5432/shortener_test
       - name: Migrations apply cleanly
-        run: alembic upgrade head && alembic downgrade base && alembic upgrade head
+        run: PGPASSWORD=shortener psql -h localhost -U shortener -d postgres -c "CREATE DATABASE shortener_migrations" && alembic upgrade head && alembic downgrade base && alembic upgrade head
         env:
-          DATABASE_URL: postgresql+psycopg://shortener:shortener@localhost:5432/shortener_test
+          DATABASE_URL: postgresql+psycopg://shortener:shortener@localhost:5432/shortener_migrations
 
   frontend:
     runs-on: ubuntu-latest
